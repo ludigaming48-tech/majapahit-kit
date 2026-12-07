@@ -37,7 +37,7 @@ export const TAKES: Take[] = [
     K(R.sumpah + 188 / 30, ['gajahmada', 'utusan'], 'MS', 15, 5, 46, {...D0, push: 1.03, sy: 0.15})]},
   // ---- S4 puncak (Hk4: gerak = tarik tali berirama 2 pelaut + sorak; bigchange dari layar/geladak bergoyang + pasar) ----
   {name: 'puncak', why: 'Hk4: geladak jong — pull berirama + goyang kapal; glide ke haluan timur-laut (bukan cut)', keys: [
-    K(R.puncak, 'pelaut', 'WS', 0, 10, 46, {...D0, push: 1.02}),
+    K(R.puncak, 'pelaut', 'WS', 0, 10, 46, {...D0, push: 1.02, sx: -0.08}),   // C4: sx -0,08 — pelaut kanan terpotong tepi kanan (EDGE x22 f778-820); geser grup 4% lebar frame ke kiri
     K(R.puncak + 94 / 30 + 0.3, 'pelaut', 'WS', 151, 12, 46, {...D0, move: 'dolly', lead: 0.3, dur: 1.933, push: 1.02})]},   // glide f822-880: ts = at-lead = f822, te = f880
   {name: 'puncak-b', why: 'Hk4: pasar dari utara — 4 pedagang present/wave/pour/carry serentak t6,58 (pos grup, kios di latar); kamera ~15 m di utara', keys: [
     K(R.puncak + 152 / 30, 'pos:16,1,13,3', 'WS', 180, 25, 46, {...D0, push: 1.03, sy: 0.1})]},
@@ -48,7 +48,7 @@ export const TAKES: Take[] = [
     K(R.kitab + 120 / 30, 'pos:0,34,-2,20', 'WS', 12, -9, 48, {...D0, crane: 6, push: 1.02})]},
   // ---- S6 Trowulan (Hk4: gerak = utusan masuk kota 5,8 m + warga latar berjalan; bigchange dari gapura/kota yang dilewati) ----
   {name: 'Trowulan', why: 'Hk4: aerial kota bata merah — establishing, aerial naik 29->72 m ke arah gapura (crane +20; turun tak mungkin — tembok 4 m menutup muka dari selatan)', keys: [
-    K(R.Trowulan, 'pos:0,2,14,16', 'WS', -5, 12, 46, {...D0, crane: 20, push: 1.02})]},
+    K(R.Trowulan, 'pos:0,5,14,16', 'WS', -5, 12, 46, {...D0, crane: 20, push: 1.02})]},   // C4: pos y 2->5 — sinar cam->pos lewati ambang gapura (y 4,1-5,2). y=4 perbaiki f1254-1278 tapi JEBAK f1232/1240 (rayY@z17,4 4,97/5,07 di dalam ambang); y=5 lolos semua frame (margin min 0,77 di f1232)
   {name: 'Trowulan-b', why: 'Hk4: follow utusan masuk kota — kamera ikut driver 5 m dari selatan, jalan terbaca', keys: [
     K(R.Trowulan + 48 / 30, 'utusan', 'MS', 0, 5, 44, {...D0, push: 1.03})]},
   {name: 'Trowulan-c', why: 'Hk4: dua tokoh berdampingan — handover + lift HW; sy +0.2 tahan surat di atas 62%H (anti-f625)', keys: [
@@ -73,9 +73,11 @@ export const TAKES: Take[] = [
   // ---- S10 outro (Hk4: gerak = pickUp surat + wave anak + bow warga + crane up; bigchange dari tangan yang mengambil + lambaian) ----
   {name: 'outro', why: 'Hk4: close-up surat tua di tanah — kamera dekat 2,6 m, anak masuk frame mengambil (grab f2074)', keys: [
     K(R.outro, 'kid', 'MCU', 47, 8, 42, {...D0, push: 1.06, sy: 0.1})]},
-  {name: 'outro-b', why: 'Hk4: anak melambai (satu-satunya happy) + warga bow — look naik ikut tangan; glide crane up menutup (bukan cut)', keys: [
-    K(R.outro + 66 / 30, 'kid', 'MS', 180, 5, 42, {...D0, push: 1.04, sy: 0.15}),
-    K(R.outro + 125 / 30, 'pos:0,2,10,18', 'EWS', -35, 30, 46, {...D0, move: 'dolly', lead: 0.3, dur: 0.5, push: 1.02})]},   // crane f2130-2145: ts = at-lead = f2130, te = f2145; az -35 agar jalur dolly ke barat-daya, menjauhi menara (11,15)
+  {name: 'outro-b', why: 'Hk4: anak melambai (satu-satunya happy) + warga bow — kamera dari utara (petani di belakang anak, bukan di depan); look naik ikut tangan', keys: [
+    K(R.outro + 66 / 30, 'kid', 'MS', 180, 5, 42, {...D0, push: 1.04, sy: 0.15})]},
+  {name: 'outro-c', why: 'Hk4: crane up menutup — pull-back EWS dari kid ke pemandangan (take terpisah agar blend dolly tidak mencampur kamera kid; subjek pos target)', keys: [
+    K(R.outro + 116 / 30, 'pos:0,2,10,18', 'EWS', -35, 30, 46, {...D0, push: 1.06}),
+    K(R.outro + 116 / 30 + 0.3, 'pos:0,2,10,18', 'EWS', -35, 30, 42, {...D0, move: 'dolly', lead: 0.3, dur: 0.5, push: 1.0})]},   // crane f2130-2145 (ts = at-lead = f2130); az -35 menjauhi menara (11,15)
 ];
 export const KICKS: Kick[] = [];
 export const WHIPS: Whip[] = [];

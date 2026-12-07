@@ -56,11 +56,11 @@ export function stage(f: number): Stage {
         ...seq(lf, [[0, 'idle', 'proud'], [F(5.51), 'walk', 'proud']])});
       break; }
     case 'sumpah': {   // S3 sumpah f474-728 (tragic): GM bersumpah lalu serah surat ke utusan
-      P.push({who: 'gajahmada', p: walkPath([0, 0, 12], 0, -1, [[0, 0.95, 2.0]], lf), pace: 0.95,
+      P.push({who: 'gajahmada', p: walkPath([3.5, 0, 12], 0, -1, [[0, 0.95, 2.0]], lf), pace: 0.95,   // C4: x 0->3,5 — x=0 berdiri DI DALAM tangga candi (anak tangga 1: x -2..2, y 0,7..1,3, z 9,5..11,3; kepala y 1,1 terkubur, sumpah-b tak terbaca)
         ...seq(lf, [[0, 'walk', 'proud'], [F(1.46), 'sumpah', 'proud'], [F(4.43), 'present', 'proud']])});
       P.push({who: 'hayamwuruk', p: [-4, 0, 11], ...seq(lf, [[0, 'bow', 'neutral']])});
-      P.push({who: 'radenwijaya', p: [4.5, 0, 11], ...seq(lf, [[0, 'idle', 'neutral'], [F(4.43), 'bow', 'neutral']])});
-      P.push({who: 'utusan', p: walkPath([1.2, 0, 11.2], -0.35, -0.94, [[F(4.43), 1.0, 1.0]], lf), pace: 1.0,
+      P.push({who: 'radenwijaya', p: [6.5, 0, 11], ...seq(lf, [[0, 'idle', 'neutral'], [F(4.43), 'bow', 'neutral']])});   // C4: x 4,5->6,5 — hindari tabrakan dengan utusan baru (4,7)
+      P.push({who: 'utusan', p: walkPath([4.7, 0, 11.2], -0.35, -0.94, [[F(4.43), 1.0, 1.0]], lf), pace: 1.0,   // C4: x 1,2->4,7 — keluar dari tangga candi (kepala terkubur di anak tangga 1); akhir (4,35,10,26), jarak ke GM 0,89 m (handover)
         ...seq(lf, [[0, 'idle', 'neutral'], [F(4.43), 'present', 'neutral'], [F(7.43), 'bowDeep', 'neutral']])});
       // jendela surat: GM u 0,55-0,75 (lf 140-191) -> utusan u>=0,75 (lf>=191; lift t6,36 = lf 191)
       if (lf >= 140 && lf < 191) PR.push({who: 'gajahmada', hand: 'R', kind: 'letter'});
@@ -97,7 +97,7 @@ export function stage(f: number): Stage {
       if (lf >= 89 && lf < 131) PR.push({who: 'utusan', hand: 'R', kind: 'letter'});
       if (lf >= 131) PR.push({who: 'hayamwuruk', hand: 'R', kind: 'letter'});
       for (let i = 0; i < 5; i++) {   // warga latar: x = 4,2 + i*1,0 +/- hash, z = 17 - (i*1,3 % 4) — plaza timur, lepas dari jalan/gapura/sumbu kamera
-        const hx = ((i * 37) % 10) / 10 * 0.6 - 0.3, bx = 4.2 + i * 1.0 + hx, bz = 17 - ((i * 1.3) % 4);
+        const hx = ((i * 37) % 10) / 10 * 0.6 - 0.3, bx = 4.2 + i * 1.0 + hx, bz = i === 0 ? 15 : 17 - ((i * 1.3) % 4);   // C4: i=0 mulai 2 m lebih utara — kamera Trowulan-b menyusulnya f1306 (dz 0,18 -> FGBLOCK 100%); dz kini >= ~1,0 sepanjang lintasan
         if (i === 2) P.push({who: 'kid', p: walkPath([bx, 0, bz], 0, -1, [[0, 0.55, 3.2]], lf), pace: 0.55,
           ...seq(lf, [[0, 'walk', 'neutral'], [F(2.0), 'wave', 'neutral']])});   // anak melambai NETRAL (tragic)
         else P.push({who: 'petani', p: walkPath([bx, 0, bz], 0, -1, [[0, 0.55, 3.2]], lf), pace: 0.55,
