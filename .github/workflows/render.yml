@@ -3,10 +3,11 @@
 # Adaptasi pola render-majapahit.yml TERBUKTI (repo ludigaming48-tech/bridge-short,
 # run 47771046811: 13/13 chunk hijau): matrix chunks paralel + upload frames tiap
 # chunk sebagai artifact; mux + audio dilakukan lokal setelah unduh artifact.
-# Bedanya dari pola: working dir code/, komposisi "Video" via
-# scripts/render-frames-kit.mjs (renderFrames API — CLI menambah .mp4 otomatis
-# bila output tanpa ekstensi, jadi CLI tidak dipakai untuk frames),
-# env VIDEO + REMOTION_LOOK, Node 24.
+# Bedanya dari pola: working dir code/, komposisi "Video", env VIDEO +
+# REMOTION_LOOK, Node 24. Frames: CLI render mp4 per chunk lalu ffmpeg ekstrak
+# JPEG (CLI menambah .mp4 otomatis bila output tanpa ekstensi; renderFrames API
+# tidak membaca remotion.config.ts sehingga alias @story hilang — keduanya
+# TERBUKTI di smoke test, jangan diulang).
 #
 # Cara pakai:
 #   1. Push repo ini (termasuk code/src/videos/02_majapahit/ + workflow ini) ke main.
@@ -102,7 +103,9 @@ jobs:
           REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
         run: |
           mkdir -p "out/frames-test"
-          node scripts/render-frames-kit.mjs "out/frames-test" "${{ inputs.frames }}" "${{ inputs.scale }}"
+          npx remotion render src/index.ts Video "out/chunk-test.mp4" --frames="${{ inputs.frames }}" --scale="${{ inputs.scale }}" --concurrency=2
+          START="${{ inputs.frames }}"; START="${START%%-*}"
+          ffmpeg -y -v error -i "out/chunk-test.mp4" -start_number "$START" "out/frames-test/element-%04d.jpeg"
           echo "frames rendered:"; ls out/frames-test | wc -l; ls out/frames-test | head -3
       - uses: actions/upload-artifact@v4
         with:
@@ -167,7 +170,9 @@ jobs:
           REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
         run: |
           mkdir -p "out/frames-${{ matrix.chunk }}"
-          node scripts/render-frames-kit.mjs "out/frames-${{ matrix.chunk }}" "${{ matrix.range }}" "${{ inputs.scale }}"
+          npx remotion render src/index.ts Video "out/chunk-${{ matrix.chunk }}.mp4" --frames="${{ matrix.range }}" --scale="${{ inputs.scale }}" --concurrency=2
+          START="${{ matrix.range }}"; START="${START%%-*}"
+          ffmpeg -y -v error -i "out/chunk-${{ matrix.chunk }}.mp4" -start_number "$START" "out/frames-${{ matrix.chunk }}/element-%04d.jpeg"
           echo "frames rendered:"; ls "out/frames-${{ matrix.chunk }}" | wc -l
       - uses: actions/upload-artifact@v4
         with:
