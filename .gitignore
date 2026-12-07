@@ -1,0 +1,7 @@
+# Kit animated-shorts: jangan push hasil render / dependency / artefak lokal.
+node_modules/
+out/
+remotion-tmp/
+.remotion/
+*.log
+.DS_Store

@@ -1,0 +1,196 @@
+# Render #6 Majapahit (kit engine) — "Majapahit: Kerajaan Terbesar yang Hilang dari Peta?"
+# 71.5 dtk, 2145 frame, 1080x1920 @30fps, komposisi "Video", VIDEO=02_majapahit.
+# Adaptasi pola render-majapahit.yml TERBUKTI (repo ludigaming48-tech/bridge-short,
+# run 47771046811: 13/13 chunk hijau): matrix chunks paralel + upload frames tiap
+# chunk sebagai artifact; mux + audio dilakukan lokal setelah unduh artifact.
+# Bedanya dari pola: working dir code/, komposisi "Video" (Remotion CLI image
+# sequence, bukan script render custom), env VIDEO + REMOTION_LOOK, Node 24.
+#
+# Cara pakai:
+#   1. Push repo ini (termasuk code/src/videos/02_majapahit/ + workflow ini) ke main.
+#   2. Tab Actions > "Render Majapahit kit chunks" > Run workflow >
+#      mode: test, frames: 0-29 — dulu (30 frame, validasi pipeline).
+#      LIHAT frame di artifact: harus tokoh Majapahit di set bata merah,
+#      BUKAN blank/hitam. Bila blank, ulangi test dengan scale: 0.5.
+#   3. Kalau test lolos, Run workflow > mode: full — 13 job paralel,
+#      total dinding ~20-40 menit (tergantung kecepatan frame kit).
+#   4. Download 13 artifact kit-c01..c13, gabung jadi 2145 frame,
+#      mux lokal dengan public/audio/majapahit-tigor.wav jadi video 1080p.
+#
+# Kualitas: scale 1 dulu. Artifact total ~2145 JPEG, di bawah jatah
+# 500 MB akun Free (repo PUBLIK: runner + menit gratis tanpa batas).
+# TIDAK ada mining / crypto — ini render video biasa (Remotion + Three.js).
+
+name: Render Majapahit kit chunks
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 1 job, rentang frames input (validasi pipeline); full = 13 rentang paralel, 2145 frame"
+        required: true
+        default: test
+        type: choice
+        options:
+          - test
+          - full
+      frames:
+        description: "Rentang frame mode test (mis. 0-29). Diabaikan pada mode full."
+        required: true
+        default: "0-29"
+        type: string
+      video:
+        description: "Folder video di code/src/videos/"
+        required: true
+        default: "02_majapahit"
+        type: string
+      look:
+        description: "Tier cahaya kit: lite (default) atau full"
+        required: true
+        default: "lite"
+        type: choice
+        options:
+          - lite
+          - full
+      scale:
+        description: "Skala ukuran output: 1 = 1080x1920; 0.5 = cadangan bila frame blank"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "0.5"
+
+permissions:
+  contents: read
+
+jobs:
+  # ---- Mode test: 1 job, rentang frames input (default 0-29) ----
+  test:
+    if: inputs.mode == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: code/package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames ${{ inputs.frames }}
+        env:
+          VIDEO: ${{ inputs.video }}
+          REMOTION_LOOK: ${{ inputs.look }}
+          REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
+        run: |
+          npx remotion render src/index.ts Video "out/frames-test" --image-format=jpeg --frames="${{ inputs.frames }}" --scale="${{ inputs.scale }}" --concurrency=2
+          echo "frames rendered:"; ls out/frames-test | wc -l; ls out/frames-test | head -3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-test
+          path: code/out/frames-test
+          retention-days: 5
+
+  # ---- Mode full: 13 job paralel, 2145 frame (0..2144) ----
+  # Dua job (a/b), bukan satu matrix dengan job-level `if`: konteks `matrix`
+  # TIDAK tersedia di job-level `if` (dispatch 422). Langkah render dibagi
+  # lewat YAML anchor &render_steps / *render_steps.
+  render_a:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        working-directory: code
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: "c01"
+            range: "0-164"
+          - chunk: "c02"
+            range: "165-329"
+          - chunk: "c03"
+            range: "330-494"
+          - chunk: "c04"
+            range: "495-659"
+          - chunk: "c05"
+            range: "660-824"
+          - chunk: "c06"
+            range: "825-989"
+          - chunk: "c07"
+            range: "990-1154"
+    steps: &render_steps
+      - uses: actions/checkout@v4
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: code/package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames ${{ matrix.chunk }} (${{ matrix.range }})
+        env:
+          VIDEO: ${{ inputs.video }}
+          REMOTION_LOOK: ${{ inputs.look }}
+          REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
+        run: |
+          npx remotion render src/index.ts Video "out/frames-${{ matrix.chunk }}" --image-format=jpeg --frames="${{ matrix.range }}" --scale="${{ inputs.scale }}" --concurrency=2
+          echo "frames rendered:"; ls "out/frames-${{ matrix.chunk }}" | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-${{ matrix.chunk }}
+          path: code/out/frames-${{ matrix.chunk }}
+          retention-days: 5
+
+  render_b:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        working-directory: code
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: "c08"
+            range: "1155-1319"
+          - chunk: "c09"
+            range: "1320-1484"
+          - chunk: "c10"
+            range: "1485-1649"
+          - chunk: "c11"
+            range: "1650-1814"
+          - chunk: "c12"
+            range: "1815-1979"
+          - chunk: "c13"
+            range: "1980-2144"
+    steps: *render_steps
