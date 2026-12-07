@@ -99,6 +99,7 @@ jobs:
           REMOTION_LOOK: ${{ inputs.look }}
           REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
         run: |
+          mkdir -p "out/frames-test"
           npx remotion render src/index.ts Video "out/frames-test" --image-format=jpeg --frames="${{ inputs.frames }}" --scale="${{ inputs.scale }}" --concurrency=2
           echo "frames rendered:"; ls out/frames-test | wc -l; ls out/frames-test | head -3
       - uses: actions/upload-artifact@v4
@@ -162,6 +163,7 @@ jobs:
           REMOTION_LOOK: ${{ inputs.look }}
           REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
         run: |
+          mkdir -p "out/frames-${{ matrix.chunk }}"
           npx remotion render src/index.ts Video "out/frames-${{ matrix.chunk }}" --image-format=jpeg --frames="${{ matrix.range }}" --scale="${{ inputs.scale }}" --concurrency=2
           echo "frames rendered:"; ls "out/frames-${{ matrix.chunk }}" | wc -l
       - uses: actions/upload-artifact@v4
