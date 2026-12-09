@@ -1,12 +1,12 @@
 # Render Brankas (standalone composition) — "Brankas Rahasia di Balik Meja Kasir"
-# 60 dtk, 1800 frame, 1080x1920 @30fps, komposisi "03_brankas_rahasia" (self-contained,
+# 60 dtk, 1800 frame, 1080x1920 @30fps, komposisi "03-brankas-rahasia" (self-contained,
 # BUKAN engine @story). VIDEO env sengaja tetap 03_gerobak: remotion.config.ts memakai
 # VIDEO untuk alias webpack @story — komposisi engine "Video" tidak di-render di sini,
 # tapi bundlenya tetap butuh @story yang valid supaya webpack tidak gagal resolve.
 # Adaptasi pola render-majapahit.yml TERBUKTI (repo ludigaming48-tech/bridge-short,
 # run 47771046811: 13/13 chunk hijau): matrix chunks paralel + upload frames tiap
 # chunk sebagai artifact; mux + audio dilakukan lokal setelah unduh artifact.
-# Bedanya dari pola: working dir code/, komposisi "03_brankas_rahasia", env VIDEO (alias saja) +
+# Bedanya dari pola: working dir code/, komposisi "03-brankas-rahasia", env VIDEO (alias saja) +
 # REMOTION_LOOK, Node 24. Frames: CLI render mp4 per chunk lalu ffmpeg ekstrak
 # JPEG (CLI menambah .mp4 otomatis bila output tanpa ekstensi; renderFrames API
 # tidak membaca remotion.config.ts sehingga alias @story hilang — keduanya
@@ -106,7 +106,7 @@ jobs:
           REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
         run: |
           mkdir -p "out/frames-test"
-          npx remotion render src/index.ts 03_brankas_rahasia "out/chunk-test.mp4" --frames="${{ inputs.frames }}" --scale="${{ inputs.scale }}" --concurrency=2
+          npx remotion render src/index.ts 03-brankas-rahasia "out/chunk-test.mp4" --frames="${{ inputs.frames }}" --scale="${{ inputs.scale }}" --concurrency=2
           START="${{ inputs.frames }}"; START="${START%%-*}"
           ffmpeg -y -v error -i "out/chunk-test.mp4" -start_number "$START" "out/frames-test/element-%04d.jpeg"
           echo "frames rendered:"; ls out/frames-test | wc -l; ls out/frames-test | head -3
@@ -169,7 +169,7 @@ jobs:
           REMOTION_TMP: ${{ github.workspace }}/code/remotion-tmp
         run: |
           mkdir -p "out/frames-${{ matrix.chunk }}"
-          npx remotion render src/index.ts 03_brankas_rahasia "out/chunk-${{ matrix.chunk }}.mp4" --frames="${{ matrix.range }}" --scale="${{ inputs.scale }}" --concurrency=2
+          npx remotion render src/index.ts 03-brankas-rahasia "out/chunk-${{ matrix.chunk }}.mp4" --frames="${{ matrix.range }}" --scale="${{ inputs.scale }}" --concurrency=2
           START="${{ matrix.range }}"; START="${START%%-*}"
           ffmpeg -y -v error -i "out/chunk-${{ matrix.chunk }}.mp4" -start_number "$START" "out/frames-${{ matrix.chunk }}/element-%04d.jpeg"
           echo "frames rendered:"; ls "out/frames-${{ matrix.chunk }}" | wc -l
