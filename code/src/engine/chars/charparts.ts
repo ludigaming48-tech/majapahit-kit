@@ -27,10 +27,10 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary'
-  | 'gajahmada' | 'hayamwuruk' | 'radenwijaya' | 'utusan' | 'jurutulis' | 'prajurit' | 'mongol' | 'pelaut' | 'pedagang' | 'kapten' | 'petani';
+  | 'gajahmada' | 'hayamwuruk' | 'radenwijaya' | 'utusan' | 'jurutulis' | 'prajurit' | 'mongol' | 'pelaut' | 'pedagang' | 'kapten' | 'petani' | 'juragan' | 'butini' | 'suami' | 'karyawan' | 'petugas' | 'pakrt' | 'ujang' | 'emak2' | 'emak3';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'peci';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
@@ -39,6 +39,15 @@ export type Look = {
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
+  juragan: {skin: '#f2d6bd', hair: '#1f1a1a', hairStyle: 'slick', outfit: 'vest', main: '#8a4a22', second: '#f2e3c0', accent: '#f2b234', pants: '#4a3a2c', mustache: true, wide: 1.18, shoe: '#2a1d1a'},
+  butini: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'bun', outfit: 'dress', main: '#d0532f', second: '#f4ead6', accent: '#7a2f1c', dots: '#f2e3c0', shoe: '#4a2418'},
+  suami: {skin: '#eccaa8', hair: '#1f1a1a', hairStyle: 'part', outfit: 'vest', main: '#5b7fb5', second: '#f4ead6', accent: '#2c3449', pants: '#384a6b', shoe: '#3a2620'},
+  karyawan: {skin: '#eccaa8', hair: '#1f1a1a', hairStyle: 'slick', hat: 'cap', hatCol: '#c8432a', outfit: 'overalls', main: '#ece0c6', second: '#3d4a66', accent: '#f2b234', shoe: '#2a1d1a'},
+  petugas: {skin: '#f2d6bd', hair: '#2a2024', hairStyle: 'part', hat: 'cap', hatCol: '#8a7a4a', outfit: 'suit', main: '#a8935a', second: '#f4ead6', accent: '#7a2f1c', pants: '#6b5a38', glasses: true, shoe: '#1a1618'},
+  pakrt: {skin: '#eccaa8', hair: '#6a6466', hairStyle: 'part', hat: 'peci', hatCol: '#26222c', outfit: 'vest', main: '#2f6f73', second: '#f4ead6', accent: '#f2b234', pants: '#2c3449', glasses: true, mustache: true, shoe: '#1a1618'},
+  ujang: {skin: '#f0d2b6', hair: '#1f1a1a', hairStyle: 'kid', outfit: 'kid', main: '#3f9a8c', second: '#3d4a66', accent: '#7a3b22', scale: 0.58, headK: 1.14, shoe: '#3a2620'},
+  emak2: {skin: '#f2d6bd', hair: '#3a2420', hairStyle: 'bob', outfit: 'dress', main: '#3f9a8c', second: '#f4ead6', accent: '#2f6f73', dots: '#bfe3d8', shoe: '#2a1d1a'},
+  emak3: {skin: '#eccaa8', hair: '#2a1f1a', hairStyle: 'bun', outfit: 'dress', main: '#8f6aa8', second: '#f4ead6', accent: '#f2b234', dots: '#e9dcf0', shoe: '#2a1d1a'},
   goldman: {skin: '#f7e4d2', hair: '#3a2a22', hairStyle: 'part', hat: 'fedora', hatCol: '#6b5240', hatBand: '#2a1f1a', outfit: 'suit', main: '#3d4a66', second: '#f4ead6', accent: '#d0532f', pants: '#2c3449', apron: true, glasses: true, shoe: '#2a1d1a'},
   woman: {skin: '#f8e6d6', hair: '#7a3b22', hairStyle: 'bob', hat: 'cloche', hatCol: '#2f6f73', hatBand: '#f2e3c0', outfit: 'dress', main: '#d0532f', second: '#f4ead6', accent: '#7a2f1c', dots: '#f2e3c0', shoe: '#4a2418'},
   man: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#5a5866', outfit: 'overalls', main: '#ece0c6', second: '#4f7fa0', accent: '#f2b234', bigArms: true, mustache: true, wide: 1.18, shoe: '#3a2620'},
@@ -80,6 +89,15 @@ export const LOOKS: Record<Who, Look> = {
  *  hat: tilt (rad, front view; + = clockwise on screen). */
 type Shape = {w: number; h: number; jaw: number; sq: number; sk: number; lean: number; tilt: number};
 export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now (h:w 0.95-1.0, sq 2.0-2.45, widest at the cheeks)
+  juragan: {w: 1.02, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.02, lean: 0.0, tilt: 0.05},
+  butini: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
+  suami: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
+  karyawan: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
+  petugas: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.35, sk: 0.02, lean: 0.0, tilt: 0.05},
+  pakrt: {w: 1.02, h: 0.98, jaw: 0.1, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
+  ujang: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
+  emak2: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
+  emak3: {w: 1.02, h: 0.98, jaw: 0.0, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.05},
   goldman:    {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.2, sk: 0.03, lean: 0.018, tilt: 0.1},       // dumpling, proud
   woman:      {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0.18},  // round egg, pert cloche
   man:        {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.45, sk: 0.02, lean: 0.0, tilt: -0.13},     // squarish ball, strong
@@ -624,6 +642,9 @@ export function hatTex(who: Who, view: View): PartTex | null {
       const fx = sd ? -rx * 0.45 : rx * 0.62; // flower
       for (let i = 0; i < 5; i++) { const a = i * 1.2566; g.beginPath(); g.arc(fx + Math.cos(a) * 0.022, by - 0.04 + Math.sin(a) * 0.022, 0.019, 0, 7); fillInk(g, '#f2e3c0', 0.005); }
       g.beginPath(); g.arc(fx, by - 0.04, 0.014, 0, 7); fillInk(g, '#f2b234', 0.005);
+    } else if (L.hat === 'peci') {
+      const C = () => { g.moveTo(-rx * 0.86, by + 0.01); g.lineTo(-rx * 0.74, by - 0.14); g.quadraticCurveTo(0, by - 0.19, rx * 0.74, by - 0.14); g.lineTo(rx * 0.86, by + 0.01); g.quadraticCurveTo(0, by - 0.03, -rx * 0.86, by + 0.01); g.closePath(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill(); g.beginPath(); C(); inkS(g);
     } else if (L.hat === 'cap') {
       // crown puffs forward over a pointed peak (side) / a shield-shaped peak (front)
       const C = sd ? () => { g.moveTo(-rx * 1.06, by + 0.02); g.bezierCurveTo(-rx * 1.2, by - 0.2, rx * 1.0, by - 0.23, rx * 1.22, by - 0.01); g.quadraticCurveTo(0, by + 0.05, -rx * 1.06, by + 0.02); g.closePath(); }

@@ -9,7 +9,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
-  | 'sumpah' | 'bow' | 'bowDeep' | 'kneelWrite' | 'write' | 'readScroll' | 'shakeFist' | 'handToHilt' | 'pickUp' | 'gasp' | 'shadeEyes' | 'lookUp' | 'pointDown' | 'pour';   // MAJAPAHIT (video #6): gestur khas Jawa — lihat ACTS di bawah
+  | 'sumpah' | 'bow' | 'bowDeep' | 'kneelWrite' | 'write' | 'readScroll' | 'shakeFist' | 'handToHilt' | 'pickUp' | 'gasp' | 'shadeEyes' | 'lookUp' | 'pointDown' | 'pour' | 'pegang' | 'goyang' | 'makan' | 'angkut' | 'stempel' | 'jongkok' | 'jongkokTunjuk' | 'kaget';   // MAJAPAHIT (video #6): gestur khas Jawa — lihat ACTS di bawah
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -312,6 +312,22 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.aR = blendArm(p.aR, [1.3 + tip, 0.3, 0], e); p.hR = 'fist'; p.aL = [0.3, 0.25, 0.1];
     p.lean = 0.08 * e; p.hd = 0.12 * e; p.lookY = -0.015 * e; return p;
   },
+  pegang: (c) => { const p = idle(c); p.aL = armIK(0.17, 0.2, 1); p.aR = armIK(0.17, 0.2, 1); p.hL = p.hR = 'open'; p.hd = 0.05 * Math.sin(c.f * 0.2); return p; },
+  goyang: (c) => { const p = idle(c), r = Math.sin(TAU * 0.85 * c.t), k = Math.sin(c.f * 0.9);
+    p.tilt = 0.11 * r; p.x = 0.035 * r; p.hd = 0.08 * r; p.aR = [0.95 + 0.22 * k, 1.75 + 0.35 * k, 0.2]; p.aL = [0.55, 0.9 + 0.1 * r, 0]; p.hL = 'open'; return p; },
+  makan: (c) => { const p = idle(c), e = Math.pow(Math.sin((Math.PI * ((c.f + c.s * 3) % 18)) / 18), 2);
+    p.aL = armIK(0.24, 0.2, 1); p.aR = blendArm(armIK(0.2, 0.2, 1), armIK(0.04, SK.NECK + SK.HC - 0.1, 1), e); p.vis = e > 0.55 ? 'A' : 'M'; p.hd = 0.1 * e; p.hR = 'open'; return p; },
+  angkut: (c) => { const p = walk(c, 0.7); p.aR = [2.45, 0.75, 0]; p.aL = [1.9, 1.25, 0]; p.hL = p.hR = 'open'; p.tilt += -0.07; p.tsy = 0.97; p.sweat = 1; return p; },
+  stempel: (c) => { const p = idle(c), u = (c.lf % 22) / 22, a = u < 0.55 ? lerp(0.9, 2.5, sm(u / 0.55)) : lerp(2.5, 0.75, sm((u - 0.55) / 0.15));
+    p.aR = [a, 0.45, 0]; p.aL = armIK(0.12, 0.2, 1); p.hd = u > 0.65 ? 0.12 : -0.04; p.y = u > 0.68 && u < 0.8 ? -0.012 : 0; return p; },
+  jongkok: (c) => { const p = idle(c), e = sm(c.lf / 8);
+    if (c.view === 'side') { p.lR = [0.95 * e, -1.9 * e, 0, 0]; p.lL = [0.7 * e, -1.7 * e, 0, 0]; p.lean = 0.35 * e; }
+    else { p.lL = [0.95 * e, -1.5 * e, 0, 0.5 * e]; p.lR = [0.95 * e, -1.5 * e, 0, 0.5 * e]; p.tsy = 1 - 0.08 * e; }
+    p.aR = [0.55, 0.35, 0]; p.aL = [0.45, 0.55, 0]; p.hd = 0.14 * e; p.lookY = -0.02; return p; },
+  jongkokTunjuk: (c) => { const p = idle(c);
+    p.lL = [0.95, -1.5, 0, 0.5]; p.lR = [0.95, -1.5, 0, 0.5]; p.tsy = 0.92; p.aR = [1.25 + 0.08 * Math.sin(c.f * 0.4), 0.08, 0]; p.hR = 'point'; p.aL = [0.45, 0.55, 0]; p.hd = 0.1; return p; },
+  kaget: (c) => { const p = idle(c), u = cl(c.lf / 14), e = backOut(c.lf / 7), sh = c.lf > 14 ? Math.sin(c.f * 1.9) : 0;
+    p.y = 0.2 * Math.sin(Math.PI * u); p.sq = 1 + 0.08 * Math.sin(Math.PI * u); p.aL = blendArm(p.aL, [2.2 + 0.05 * sh, 0.9, 0], e); p.aR = blendArm(p.aR, [2.2 - 0.05 * sh, 0.9, 0], e); p.hL = p.hR = 'open'; p.x = 0.008 * sh; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
