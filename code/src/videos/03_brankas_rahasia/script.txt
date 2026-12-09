@@ -1,0 +1,58 @@
+JUDUL: Brankas Rahasia di Balik Meja Kasir (Full 3D Render 26 Shot)
+FORMAT: 1080x1920 (9:16) | 30 FPS | 60 Detik (1800 Frames) | 26 Shot Cepat | 15 Latar/Cutaway HD
+
+HOOK:
+"Kasir ini selalu mengetuk meja dua kali sebelum struk keluar, dan baru terbongkar lewat jejak mekaniknya sendiri."
+
+[00.00s - 02.20s] Shot 01 (counter_day | snap_close): Kasir ini selalu mengetuk meja dua kali sebelum struk keluar.
+   Aksi: Bima mengetuk pinggir meja kasir kayu dua kali (TOK-TOK) tepat sebelum menekan tombol cetak. | Properti: wooden_counter, pos_terminal
+[02.20s - 04.40s] Shot 02 (counter_day | push_in): Sekilas cuma kebiasaan iseng di meja kasir Warung Jaya.
+   Aksi: Mesin kasir mencetak struk panjang sambil Bima melirik cepat ke arah pintu masuk toko. | Properti: receipt_roll, store_sign
+[04.40s - 06.80s] Shot 03 (store_aisle_day | pan_right): Setiap pelanggan bayar tunai, antrean berjalan seperti biasa.
+   Aksi: Pelanggan berjaket merah antre di lorong rak snack sambil memegang uang pecahan seratus ribu. | Properti: snack_shelves, banknote_100k
+[06.80s - 09.20s] Shot 04 (pos_screen_cu | cutaway_zoom): Di layar kasir, total belanja selalu tertulis lunas dan pas.
+   Aksi: Close-up layar POS menampilkan Rp145.000 LUNAS, lalu angka sudut kanan berkedip merah 0,2 detik. | Properti: pos_display, red_indicator
+[09.20s - 11.60s] Shot 05 (counter_day | pull_back): Padahal jempol kirinya diam-diam menekan pin di bawah meja.
+   Aksi: Bima memasukkan uang ke laci atas, tapi jempol kirinya menekan pin kecil di bawah bibir meja. | Properti: cash_drawer, hidden_pin
+[11.60s - 14.00s] Shot 06 (office_desk_day | tilt_up): Anehnya, setoran harian di buku kas selalu tekor ratusan ribu.
+   Aksi: Pemilik toko Pak Hendra mengerutkan kening melihat buku kas harian yang terus minus Rp300 ribu. | Properti: ledger_book, red_minus_note
+[14.00s - 16.40s] Shot 07 (cutaway_under_desk | cutaway_zoom): Ketukan dua kali itu ternyata menggeser tuas pegas di bawah meja.
+   Aksi: Tampilan tembus pandang bawah meja: ketukan dua kali menggeser tuas perunggu ke jalur kiri. | Properti: bronze_lever, coil_spring
+[16.40s - 18.80s] Shot 08 (cutaway_wall_pipe | pan_right): Dari tuas itu, kabel sinyal lari ke balik dinding rak minuman.
+   Aksi: Kabel tipis menjalar dari kaki meja masuk ke dalam pipa paralon di balik rak minuman. | Properti: pvc_pipe, signal_wire
+[18.80s - 21.20s] Shot 09 (cutaway_split_box | snap_close): Kotak pemecah jalur membuat struk tetap sah tanpa tercatat.
+   Aksi: Kotak relay hitam di balik dinding memecah transaksi: struk tetap tercetak, tapi 1 lembar uang dialihkan. | Properti: relay_box, pulse_led
+[21.20s - 23.60s] Shot 10 (cutaway_chute | tilt_up): Uang selisihnya meluncur lewat celah miring ke ruang sebelah.
+   Aksi: Celah miring di dinding menyalurkan lembaran uang langsung masuk ke laci ganda ruang belakang. | Properti: wall_chute, banknote_stack
+[23.60s - 25.80s] Shot 11 (counter_day | push_in): Bima merasa aman karena kamera CCTV depan sedang rusak.
+   Aksi: Bima tersenyum tipis sambil mengelap meja, yakin aksinya rapi karena kamera CCTV depan mati. | Properti: cleaning_cloth, wooden_counter
+[25.80s - 28.00s] Shot 12 (cctv_dead_cu | cutaway_zoom): Lampu kamera di plafon memang mati total sejak minggu lalu.
+   Aksi: Close-up lampu indikator CCTV di sudut plafon yang padam total berdebu. | Properti: cctv_dome, dust_cobweb
+[28.00s - 30.40s] Shot 13 (store_night_outside | steady_wide): Malam harinya setelah toko tutup, Pak Hendra kembali diam-diam.
+   Aksi: Malam hari rolling door Warung Jaya tertutup rapat di bawah lampu jalan yang terang. | Properti: rolling_door, street_lamp
+[30.40s - 32.80s] Shot 14 (counter_night | pan_right): Sorot senternya menangkap bekas ketukan berulang di tepi meja.
+   Aksi: Sorot senter Pak Hendra menyapu meja kasir dan berhenti di bekas goresan ketukan pinggir kayu. | Properti: flashlight_beam, knock_marks
+[32.80s - 35.20s] Shot 15 (cutaway_under_desk | snap_close): Saat kolong meja diraba, tuas tersembunyi itu langsung terasa.
+   Aksi: Pak Hendra meraba kolong meja dan menemukan tuas perunggu yang masih hangat. | Properti: bronze_lever, flashlight_beam
+[35.20s - 37.60s] Shot 16 (backroom_night | push_in): Jalur pipanya mengarah lurus ke lemari besi di ruang belakang.
+   Aksi: Pak Hendra mengikuti jalur pipa paralon menuju lemari arsip besi di ruang belakang. | Properti: pvc_pipe, steel_cabinet
+[37.60s - 40.00s] Shot 17 (safe_reveal | snap_close): Begitu dinding palsu dibuka, tumpukan uang selisih langsung jatuh.
+   Aksi: Kunci cadangan diputar; dinding palsu lemari bergeser membuka laci ganda penuh uang dan catatan rangkap. | Properti: spare_key, double_drawer, cash_bundles
+[40.00s - 42.20s] Shot 18 (evidence_note_cu | cutaway_zoom): Di dalamnya ada catatan jam ketukan yang cocok dengan selisih kas.
+   Aksi: Close-up buku catatan kecil bertuliskan jam ketukan dan nominal yang cocok dengan selisih kas. | Properti: pocket_notebook, handwritten_log
+[42.20s - 44.00s] Shot 19 (backroom_night | pull_back): Semua bukti difoto utuh sebelum pagi tiba.
+   Aksi: Pak Hendra memotret seluruh rangkaian tuas, kabel, dan tumpukan uang sebagai bukti utuh. | Properti: smartphone_cam, cash_bundles
+[44.00s - 46.40s] Shot 20 (counter_day | push_in): Paginya, Bima kembali bersiap mengetuk meja seperti biasa.
+   Aksi: Pagi harinya Bima masuk shift seperti biasa dan bersiap mengetuk meja pada transaksi pertama. | Properti: wooden_counter, pos_terminal
+[46.40s - 48.60s] Shot 21 (counter_day | snap_close): Belum sempat mengetuk, buku catatan rahasia itu ditaruh di depannya.
+   Aksi: Baru tangan Bima terangkat, Pak Hendra menahan tangannya dan meletakkan buku catatan di meja. | Properti: pocket_notebook, wooden_counter
+[48.60s - 50.80s] Shot 22 (counter_day | pull_back): Bima langsung berkilah kamera CCTV di depan sedang mati.
+   Aksi: Bima berkeringat dingin dan menunjuk kamera CCTV mati untuk mengelak. | Properti: cctv_dome, sweat_particles
+[50.80s - 53.20s] Shot 23 (sensor_counter_cu | cutaway_zoom): Namun ia lupa, tuas pegas itu punya penghitung mekanik otomatis.
+   Aksi: Close-up penghitung mekanik (mechanical counter) di dalam kotak dinding yang menunjukkan angka 142 ketukan. | Properti: mechanical_counter_142, relay_box
+[53.20s - 55.60s] Shot 24 (safe_reveal | pan_right): Angka 142 ketukan itu persis sama dengan jumlah selisih di laci ganda.
+   Aksi: Pak Hendra menunjukkan laci ganda yang sudah terbuka bersama petugas keamanan kompleks. | Properti: double_drawer, cash_bundles
+[55.60s - 57.80s] Shot 25 (counter_day | snap_close): Bima membeku tanpa bisa membantah satu angka pun.
+   Aksi: Bima tertunduk lemas dengan topi melorot tanpa bisa membantah satu angka pun. | Properti: tilted_cap, pocket_notebook
+[57.80s - 60.00s] Shot 26 (store_aisle_day | steady_wide): Trik paling rapi sekalipun tetap meninggalkan jejak mekanik.
+   Aksi: Meja kasir kembali normal tanpa tuas tersembunyi, dan mesin kasir mencetak struk dengan bunyi bersih. | Properti: wooden_counter, pos_terminal, receipt_roll
