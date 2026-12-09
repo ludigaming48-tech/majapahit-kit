@@ -32,7 +32,7 @@ end = round(W[-1][2] + 0.3, 2)
 caps = []; a = 0
 for i, (w, _, _) in enumerate(W):
     n = i - a + 1
-    if re.search(r'[.,:!?]"?$', w) or n == 3 or i == len(W) - 1 or (n == 2 and len(w) > 8): caps.append([a, i]); a = i + 1
+    if re.search(r'[.,:!?]"?$', w) or n == 3 or i == len(W) - 1 or (n == 2 and len(w) > 8): caps.append([a, i + 1]); a = i + 1  # CAPS = [first, last) EKSKLUSIF (renderer Video.tsx); [a, i] inklusif crash di WORDS[b-1]
 ss = {k: int(round(v * 30)) for k, v in start.items()}
 open(dst, 'w').write(f"""// ESTIMATED word timings (no voice yet): {len(W)} words, {end:.2f} s, {len(W) / W[-1][2]:.2f} words/s. Made by estimate_timeline.py.
 // With a real voice: python3 src/engine/tools/timeline.py script.txt words.json <voice.wav> timeline.ts
