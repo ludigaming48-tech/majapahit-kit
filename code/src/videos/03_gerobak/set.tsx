@@ -26,6 +26,7 @@ import {Majapahit} from '../../engine/kits/majapahit/majapahit';
 import {Dust} from '../../engine/kits/majapahit/props';
 import {useMats, Cart, type Mats} from '../../engine/kits/grocery/store';
 import {Weather} from '../../engine/kits/streetcar/streetcar';
+import {drawSign} from '../../engine/look/draw';
 import type {Stage} from './stage';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'audio/gerobak-voice.wav', bed: null};
 export const useSetData = () => useMats();
@@ -48,15 +49,29 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod, cam}) => {
     cloth.position.set(0.28, 1.85, 0); cloth.name = 'cloth'; g.add(cloth);
     return g;
   }, []);
+  // v2 (poin 10/T4): papan kayu "GERBANG KOTA" di gapura utama z=18 — lettering DI DALAM scene
+  // (bukan overlay). Pola kit: drawSign -> CanvasTexture (dipakai toko grocery) pada MeshToonMaterial.
+  // Papan 1,6 x 0,8 m di y=3,5, z=18,4 (sedikit di selatan muka gapura), menghadap +z (ke kamera utara).
+  // v2-r3: y=2,6 -> 3,5 — di y=2,6 papan MENUTUPI kamera az=180 (S2/S4): kamera selatan 2 m dari gapura
+  // melihat sisi BELAKANG papan (teks terbalik, S2) / punggung oranye kosong (S4, 40% frame atas).
+  // Di y=3,5 papan di atas garis pandang kamera selatan (tepi bawah y=3,1, ~34° di atas sightline)
+  // tapi tetap terbaca dari kamera utara (S11-WS/S6). Verifikasi di still r3 S2/S4/S11-WS.
+  const gateSign = useMemo(() => {
+    const tex = drawSign(['GERBANG KOTA'], {w: 1024, h: 512, bg: '#8a6a48', fg: '#f2e3c0', border: '#241726'});
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8),
+      new THREE.MeshToonMaterial({map: tex, side: THREE.DoubleSide}));
+    m.position.set(0, 3.5, 18.4); return m;
+  }, []);
   { const cloth = flag.getObjectByName('cloth'); if (cloth) cloth.rotation.z = Math.sin((f / 30) * 2) * 0.05; }   // kibasan kain (pola mutasi-per-frame kit)
   return (<>
     <Majapahit f={f} tod={tod} />
     {st.carts.map((c, i) => <Cart key={i} m={d} c={c} f={f} />)}
-    {st.extra.includes('dust') && (() => { const u = st.people.find((p) => p.who === 'radenwijaya') ?? st.people[0];
+    {st.extra.includes('dust') && (() => { const u = st.people.find((p) => p.who === 'gajahmada') ?? st.people[0];
       return u ? <Dust x={u.p[0]} z={u.p[2]} f={f} k={1} /> : null; })()}
     {shot === 'hujan' && <Weather w={{kind: 'rain', amt: 0.7, c: [0, 0, 25]}} f={f} cam={cam} />}
     {STONE_SHOTS.has(shot) && <primitive object={stone} />}
     {shot === 'pasukan' && <primitive object={flag} />}
+    <primitive object={gateSign} />
   </>);
 };
 export const SetAfter: React.FC<P> = () => null;   // tidak ada hand prop di video ini (st.props selalu [])
